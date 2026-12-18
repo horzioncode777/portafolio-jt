@@ -47,3 +47,11 @@
 .featured-hint{font-size:9px;color:#8f9bb8}
 .featured-progress{max-width:110px}
 @media(max-width:600px){.featured-carousel{padding-inline:12px}.featured-carousel .featured-side{width:32px;height:46px;border-radius:13px}.featured-prev{left:-20px}.featured-next{right:-20px}.featured-controls{gap:9px}.featured-progress{max-width:65px}}
+
+/* Dedicated side gutters keep the controls clear of all three cards. */
+.featured-carousel{padding-inline:64px}
+.featured-track.is-rebasing{scroll-snap-type:none!important;scroll-behavior:auto!important}
+.featured-carousel .featured-side{top:var(--featured-card-center,45%);width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#51406be8,#1b2d48eb);border-color:#c5a7ed80;box-shadow:0 6px 22px #050a2170,inset 0 1px 0 #ffffff16}
+.featured-carousel .featured-prev{left:0}.featured-carousel .featured-next{right:0}
+.featured-carousel .featured-side svg{width:20px;height:20px}
+@media(max-width:600px){.featured-carousel{padding-inline:42px}.featured-carousel .featured-side{width:32px;height:38px}.featured-carousel .featured-side svg{width:17px;height:17px}}
