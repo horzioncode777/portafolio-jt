@@ -1,0 +1,38 @@
+/* An explicit list keeps the large section panels free of hover effects. */
+:is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item){
+ position:relative;
+ transition:translate .3s cubic-bezier(.2,.72,.25,1),rotate .3s cubic-bezier(.2,.72,.25,1),border-color .28s,box-shadow .32s,background-color .28s;
+}
+:is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item)::after{
+ content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;
+ background:linear-gradient(115deg,transparent 25%,#b580ff19 42%,#e3caff30 49%,#ac72f516 56%,transparent 72%);
+ background-size:260% 100%;background-position:160% 0;
+ transition:background-position .65s cubic-bezier(.2,.72,.25,1),opacity .3s;
+}
+:is(.button,.cv-link,.language-toggle,.menu-toggle,.featured-carousel button,.gallery-arrow,.dialog-close,.workbench-tab,.case-site-link,.career-cv){
+ transition:transform .25s,translate .25s,border-color .25s,box-shadow .3s,background-color .25s,filter .3s;
+}
+@media(hover:hover) and (pointer:fine){
+ :is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item):hover{
+  translate:0 -4px;rotate:-.3deg;border-color:#bd92ffb3;
+  box-shadow:0 12px 25px #08061766,0 0 22px #9e5cff30,inset 0 1px 0 #e0c5ff20;
+  background-color:#a16ce90c;
+ }
+ :is(.study-card,.contact-route,.career-responsibility,.career-course-list>li,.skill-list>span):nth-child(even):hover{rotate:.3deg}
+ :is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item):hover::after{
+  opacity:1;background-position:-60% 0;
+ }
+ :is(.button,.cv-link,.language-toggle,.menu-toggle,.featured-carousel button,.gallery-arrow,.dialog-close,.workbench-tab,.case-site-link,.career-cv):hover:not(:disabled){
+  border-color:#ca9dff;box-shadow:0 7px 22px #8b40e43d,inset 0 0 18px #b77aff16;filter:brightness(1.12) saturate(1.12);
+ }
+ .featured-track>.project-card:hover{border-color:#c19aff;box-shadow:0 12px 28px #08061770,0 0 24px #9e5cff35}
+ .featured-track.is-dragging>.project-card{translate:none;rotate:none}
+ .featured-track.is-dragging>.project-card::after{opacity:0}
+}
+:is(.button,.cv-link,.language-toggle,.menu-toggle,.featured-carousel button,.gallery-arrow,.workbench-tab,.case-site-link,.career-cv):focus-visible{
+ outline:2px solid #d0a9ff;outline-offset:3px;box-shadow:0 0 0 5px #a46bdb20;
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item){translate:none!important;rotate:none!important;transition:none}
+ :is(.project-card,.project-learning,.study-card,.contact-route,.career-responsibility,.career-course-list>li,.career-languages dl>div,.languages>div,.skill-list>span,.contact-info-item)::after{transition:none;background-position:50% 0}
+}

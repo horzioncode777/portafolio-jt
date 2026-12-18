@@ -59,7 +59,7 @@ fs.writeFileSync(root+'index.html',home.replace(/\n{3,}/g,'\n\n'));
 for(const name of fs.readdirSync(root).filter(name=>name.endsWith('.html'))){
  const path=root+name;
  const html=addSiteLoader(removeSectionLabels(contactDesign.removeNumbering(fs.readFileSync(path,'utf8')),name)).replaceAll('CV-Juan-Delgado.pdf','CV_Juan_Esteban_Torres_Delgado_ATS.pdf');
- const updated=html.replaceAll('src="assets/jt-portfolio-logo.png" alt="JT Portfolio · Full Stack Developer" width="1280" height="1280"','src="assets/jt-brand-logo.png" alt="Juan Esteban Torres Delgado · Desarrollador Full Stack" width="1535" height="1024"').replaceAll('href="assets/favicon.svg"','href="assets/jt-brand-favicon.svg?v=1"').replace(/<a\b[^>]*href="cv.html"[^>]*>[\s\S]*?<\/a>/g,anchor=>anchor
+ const updated=html.replace('</head>','<link rel="stylesheet" href="hover-effects.css?v=1"></head>').replaceAll('src="assets/jt-portfolio-logo.png" alt="JT Portfolio · Full Stack Developer" width="1280" height="1280"','src="assets/jt-brand-logo.png" alt="Juan Esteban Torres Delgado · Desarrollador Full Stack" width="1535" height="1024"').replaceAll('href="assets/favicon.svg"','href="assets/jt-brand-favicon.svg?v=1"').replace(/<a\b[^>]*href="cv.html"[^>]*>[\s\S]*?<\/a>/g,anchor=>anchor
   .replace('href="cv.html"','href="downloads/CV_Juan_Esteban_Torres_Delgado_ATS.pdf" download="CV_Juan_Esteban_Torres_Delgado_ATS.pdf"')
   .replace(/ target="[^"]*"/g,'').replace(/ rel="[^"]*"/g,'')
   .replace(/Ver (?:mi )?hoja de vida/g,'Descargar hoja de vida')
