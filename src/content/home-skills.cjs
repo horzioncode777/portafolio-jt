@@ -8,7 +8,7 @@ function update(home){
  return home.replace(/(<section class="skills section-block" id="habilidades">)([\s\S]*?)(<\/section>)/,(_,start,body,end)=>{
   body=body.replace(/<div class="project-learning-block">[\s\S]*?<\/details><\/div>/,'');
   body=body.replace('Las herramientas con las que doy vida a cada solución.','Herramientas y aprendizajes de mis proyectos web, de audio e inteligencia artificial.');
-  return start+body.replace('<a class="section-more"',learning()+'<a class="section-more"')+end;
+  return start+body+learning()+end;
  });
 }
 module.exports={update};
