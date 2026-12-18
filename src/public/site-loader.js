@@ -1,14 +1,14 @@
 (() => {
  const key='jt-portfolio-opened';
- let show=true;
+ let firstVisit=true;
  try{
-  show=!sessionStorage.getItem(key)||performance.getEntriesByType('navigation')[0]?.type==='reload';
+  firstVisit=!sessionStorage.getItem(key)||performance.getEntriesByType('navigation')[0]?.type==='reload';
   sessionStorage.setItem(key,'1');
  }catch{}
- if(!show)return;
  document.documentElement.classList.add('site-is-loading');
+ if(!firstVisit)document.documentElement.classList.add('site-transition-loading');
  setTimeout(()=>{
-  document.documentElement.classList.remove('site-is-loading');
+  document.documentElement.classList.remove('site-is-loading','site-transition-loading');
   document.querySelector('.site-loader')?.remove();
- },1000);
+ },firstVisit?1000:1000/6);
 })();
