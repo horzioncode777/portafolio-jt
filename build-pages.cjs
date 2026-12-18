@@ -43,7 +43,7 @@ home=home.replace(/<button class="project-card" data-project="(\d)">([\s\S]*?)<\
 home=home.replace('styles.css?v=2','styles.css?v=3');
 if(!home.includes('pages.css'))home=home.replace('</head>','<link rel="stylesheet" href="pages.css?v=1"></head>');
 home=home.replace('href="#proyectos"><span aria-hidden','href="proyectos.html"><span aria-hidden').replace('href="#contacto">Hablemos','href="contacto.html">Hablemos');
-for(const [slug,label] of pages.slice(1)){
+for(const [slug,label] of pages.slice(1).filter(([slug])=>slug!=='proyectos')){
  const sectionPattern=new RegExp(`(<section[^>]*id="${slug}"[^>]*>)([\\s\\S]*?)(</section>)`);
  if(!home.includes(`class="section-more" href="${slug}.html"`))home=home.replace(sectionPattern,(_,start,body,end)=>`${start}${body}<a class="section-more" href="${slug}.html">${{'sobre-mi':'Más sobre mí',proyectos:'Explorar proyectos en detalle',habilidades:'Conocer mi stack',experiencia:'Ver trayectoria completa',contacto:'Ver opciones de contacto'}[slug]} <span>↗</span></a>${end}`);
 }
