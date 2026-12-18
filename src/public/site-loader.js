@@ -10,5 +10,5 @@
  setTimeout(()=>{
   document.documentElement.classList.remove('site-is-loading','site-transition-loading');
   document.querySelector('.site-loader')?.remove();
- },firstVisit?1000:1000/6);
+ },firstVisit?1000:350);
 })();
