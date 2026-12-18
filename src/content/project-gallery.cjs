@@ -32,8 +32,9 @@ const piano = [
  ['assets/piano-gallery/04.png','Ajustes · Conexiones MIDI y salida de audio']
 ];
 const trading = require('./trading-project.cjs').gallery;
+const paofit = require('./paofit-project.cjs').gallery;
 function gallery(project){
- const images=project.id==='contexto'?municipal:project.id==='grado'?wireless:project.id==='piano'?piano:project.id==='trading-ia'?trading:[[project.image,project.alt]];
+ const images=project.id==='contexto'?municipal:project.id==='grado'?wireless:project.id==='piano'?piano:project.id==='trading-ia'?trading:project.id==='paofit'?paofit:[[project.image,project.alt]];
  const multiple=images.length>1;
  return `<div class="project-gallery" role="region" aria-roledescription="carrusel" aria-label="Capturas de ${project.name}" data-gallery-name="${project.name}"><div class="gallery-stage"><div class="gallery-track">${images.map(([src,caption],i)=>`<button class="gallery-slide gallery-open" type="button" aria-label="Ampliar imagen ${i+1} de ${images.length}: ${caption}" data-caption="${caption}"${i?' tabindex="-1"':''}><img src="${src}" alt="${caption}" loading="lazy" draggable="false"></button>`).join('')}</div>${multiple?'<button class="gallery-arrow gallery-prev" type="button" aria-label="Imagen anterior">‹</button><button class="gallery-arrow gallery-next" type="button" aria-label="Imagen siguiente">›</button>':''}<span class="gallery-zoom" aria-hidden="true">⤢</span></div><div class="gallery-meta"><span class="gallery-caption">${images[0][1]}</span><span class="gallery-count" role="status" aria-live="polite">1 / ${images.length}</span></div>${multiple?'<div class="gallery-progress" aria-hidden="true"><span></span></div>':''}</div>`;
 }

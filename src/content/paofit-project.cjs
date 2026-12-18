@@ -31,4 +31,23 @@ const detail = {
 text('Visitar la página web de Paofit (abre en otra pestaña)', 'Visit the Paofit website (opens in a new tab)');
 text('Capturas de Paofit · Fitness & Wellness', 'Screenshots of Paofit · Fitness & Wellness');
 text('Movimiento y bienestar.', 'Movement and wellness.');
-module.exports = { project, detail, translations };
+const gallery = [
+ [project.image, project.alt],
+ ['assets/paofit-gallery/01-programas.webp', text('Inicio · Catálogo de clases y entrenamiento', 'Home · Class and training catalog')],
+ ['assets/paofit-gallery/02-inclusivos.webp', text('Inicio · Programas inclusivos y acompañamiento', 'Home · Inclusive programs and support')],
+ ['assets/paofit-gallery/04-sobre-mi.webp', text('Sobre mí · Presentación de Paola Delgado', 'About · Introducing Paola Delgado')],
+ ['assets/paofit-gallery/05-certificaciones.webp', text('Sobre mí · Carrusel de certificaciones', 'About · Certification carousel')],
+ ['assets/paofit-gallery/06-zumba.webp', text('Zumba · Presentación de las clases', 'Zumba · Class introduction')],
+ ['assets/paofit-gallery/07-zumba-gold.webp', text('Zumba Gold · Baile y movilidad para personas mayores', 'Zumba Gold · Dance and mobility for older adults')],
+ ['assets/paofit-gallery/08-zumba-kids.webp', text('Zumba Kids · Música, juego y movimiento', 'Zumba Kids · Music, play and movement')],
+ ['assets/paofit-gallery/09-entrenamiento.webp', text('Entrenamiento personalizado · Sesiones individuales', 'Personal training · Individual sessions')],
+ ['assets/paofit-gallery/03-acompanamiento.webp', text('Programas inclusivos · Movimiento adaptado', 'Inclusive programs · Adapted movement')],
+ ['assets/paofit-gallery/10-bienestar-integral.webp', text('Acompañamiento integral · Movimiento y autocuidado', 'Holistic support · Movement and self-care')],
+ ['assets/paofit-gallery/11-clases-horarios.webp', text('Clases y horarios · Presentación de la agenda', 'Classes and schedules · Agenda introduction')],
+ ['assets/paofit-gallery/12-agenda.webp', text('Agenda · Calendario y filtros por clase', 'Agenda · Calendar and class filters')],
+ ['assets/paofit-gallery/13-reservas.webp', text('Reservas · Solicitud de una clase personalizada', 'Bookings · Personal class request')],
+ ['assets/paofit-gallery/14-galeria.webp', text('Galería · Fotografías y videos por categoría', 'Gallery · Photos and videos by category')],
+ ['assets/paofit-gallery/15-contacto.webp', text('Contacto · Canales de comunicación', 'Contact · Communication channels')],
+ ['assets/paofit-gallery/16-formulario.webp', text('Contacto · Formulario de consultas', 'Contact · Inquiry form')]
+];
+module.exports = { project, detail, gallery, translations };
