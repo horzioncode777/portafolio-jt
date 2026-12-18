@@ -54,4 +54,10 @@
 .featured-carousel .featured-side{top:var(--featured-card-center,45%);width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#51406be8,#1b2d48eb);border-color:#c5a7ed80;box-shadow:0 6px 22px #050a2170,inset 0 1px 0 #ffffff16}
 .featured-carousel .featured-prev{left:0}.featured-carousel .featured-next{right:0}
 .featured-carousel .featured-side svg{width:20px;height:20px}
+@media(min-width:1151px){
+ .content-wrap>.projects{grid-column:span 9}
+ .content-wrap>.about{grid-column:span 3;padding:24px 20px}
+ .content-wrap>.about .profile-heading{gap:10px}
+ .content-wrap>.about .profile-heading>div:nth-child(2){min-width:0}
+}
 @media(max-width:600px){.featured-carousel{padding-inline:42px}.featured-carousel .featured-side{width:32px;height:38px}.featured-carousel .featured-side svg{width:17px;height:17px}}
