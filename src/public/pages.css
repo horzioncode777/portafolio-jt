@@ -75,7 +75,4 @@
 
 .bastion-mark img,img[src$="bastion-emblem.png"]{mix-blend-mode:screen}
 
-/* Four featured projects form balanced rows on desktop and tablet. */
-.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .paofit-banner{background:radial-gradient(at 80% 10%,#b69b4660,transparent 65%),linear-gradient(120deg,#344533,#192b2b)}
-@media(max-width:460px){.project-grid{grid-template-columns:1fr}}

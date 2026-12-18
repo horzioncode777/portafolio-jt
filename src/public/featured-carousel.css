@@ -1,0 +1,36 @@
+.featured-carousel{position:relative;min-width:0;isolation:isolate}
+.featured-carousel::before{content:'';position:absolute;z-index:-1;inset:10% -20px 15%;background:radial-gradient(ellipse at 30% 50%,#925aff22,transparent 65%),radial-gradient(ellipse at 80% 50%,#50c7ef18,transparent 65%);filter:blur(20px);pointer-events:none}
+.featured-track{--gap:18px;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:18px 0 22px;cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.featured-track::-webkit-scrollbar{display:none}
+.featured-track>.project-card,.featured-track>.project-card:last-child{position:relative;display:flex;flex-direction:column;flex:0 0 calc((100% - 2 * var(--gap))/3);min-width:0;grid-column:auto;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid #a597d638;background:linear-gradient(155deg,#23213c,#101b2b 78%);transform:translateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.featured-track>.project-card.is-spotlight{transform:translateY(-9px);border-color:#bda3ff88;box-shadow:0 12px 30px #08081966,0 0 26px #aa78ee14}
+.featured-track>.project-card:hover{border-color:#93d6efaa;box-shadow:0 10px 28px #08081988}
+.featured-track>.project-card:focus-visible{outline:2px solid #97dcff;outline-offset:-3px}
+.featured-track .project-card .project-visual.screenshot-visual{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:1.65;border-right:0;border-bottom:1px solid var(--line);padding:12px 12px 32px}
+.featured-track .project-visual img{transition:transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.featured-track .project-card:hover .project-visual img{transform:scale(1.035)}
+.featured-track .project-info{display:flex;flex-direction:column;flex:1;padding:20px 17px}
+.featured-track .project-title{align-items:flex-start}
+.featured-track .project-title h3{font-size:19px;line-height:1.25;letter-spacing:-.5px}
+.featured-track .project-title>span{flex-shrink:0}
+.featured-track .project-info>p{font-size:12px;line-height:1.75;margin:13px 0 20px}
+.featured-track .tags{margin-top:auto}
+.featured-track.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none;scroll-behavior:auto}
+.featured-track.is-dragging .project-card{transition:none}
+.featured-controls{display:flex;align-items:center;gap:16px;padding-top:2px}
+.featured-hint{font-size:10px;color:#a5b3ce;letter-spacing:.35px}
+.featured-hint>span{color:#b7a4ec;margin-right:7px}
+.featured-progress{height:3px;flex:1;max-width:170px;overflow:hidden;border-radius:8px;background:#a494c526}
+.featured-progress>span{display:block;width:50%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ba8bff,#79d9f4);box-shadow:0 0 10px #ba8bff66;transition:transform .45s,width .45s}
+.featured-position{font:11px 'Space Grotesk',sans-serif;color:#c4b8dd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.featured-buttons{display:flex;gap:7px;margin-left:auto}
+.featured-buttons button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ad90dd55;border-radius:50%;background:linear-gradient(135deg,#b284e21b,#6ca8d40c);color:#e5d8fa;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.featured-buttons button:hover{background:#8854ca40;border-color:#c5a1f9;transform:translateY(-2px)}
+.featured-buttons button:focus-visible,.featured-track:focus-visible{outline:2px solid #92d8ff;outline-offset:3px}
+.featured-buttons svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.featured-toggle[aria-pressed=true]{background:#9973d22b;border-color:#bca0ec88}
+.featured-carousel:not(.is-enhanced) .featured-controls{display:none}
+@media(max-width:900px){.featured-track>.project-card,.featured-track>.project-card:last-child{flex-basis:calc((100% - var(--gap))/2)}}
+@media(max-width:600px){.featured-track{--gap:14px}.featured-track>.project-card,.featured-track>.project-card:last-child{flex-basis:87%}.featured-track .project-title h3{font-size:20px}.featured-track .project-info>p{font-size:13px}.featured-hint{font-size:9px}.featured-controls{gap:10px}.featured-buttons{gap:6px}.featured-progress{max-width:70px}.featured-buttons button{width:38px;height:38px}}
+@media(max-width:380px){.featured-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.featured-carousel *{transition:none!important;scroll-behavior:auto!important}.featured-track>.project-card.is-spotlight{transform:none}}

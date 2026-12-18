@@ -494,3 +494,13 @@ window.portfolioEnglish = {
   "Inglés · PDF ↓": "English · PDF ↓",
   "Si tu navegador pide permiso, permite las descargas múltiples. También puedes descargar cada PDF aquí.": "If your browser asks, allow multiple downloads. You can also download each PDF here."
 };
+
+Object.assign(window.portfolioEnglish, {
+ "Proyectos destacados": "Featured projects",
+ "Desliza para descubrir": "Slide to discover",
+ "Desliza o usa las flechas para explorar los proyectos": "Swipe or use the arrow keys to explore the projects",
+ "Pausar carrusel de proyectos": "Pause project carousel",
+ "Reanudar carrusel de proyectos": "Resume project carousel",
+ "Proyecto anterior": "Previous project",
+ "Proyecto siguiente": "Next project"
+});
